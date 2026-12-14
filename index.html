@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -27,10 +28,10 @@ button,input,select{font-family:inherit;color:inherit}
 
 <header data-screen-label="Nav" style="background:#fff;padding:0 24px">
   <div style="display:flex;align-items:center;gap:12px 32px;min-height:64px;flex-wrap:wrap;padding:10px 0">
-    <button onClick="{{ goHome }}" style="background:none;border:0;padding:0;cursor:pointer;font-size:18px;font-weight:600;letter-spacing:-0.4px">kigaliapartment<span style="font-weight:400;color:#5c5c5c">.com</span></button>
+    <a href="#/" aria-label="Rwandaapartment.com home" style="color:#000;text-decoration:none;font-size:18px;font-weight:600;letter-spacing:-0.4px;display:inline-flex;align-items:center;gap:8px"><img src="assets/logo-mark.svg" alt="" width="30" height="30" style="display:block;flex:0 0 auto"><span>rwandaapartment<span style="font-weight:400;color:#5c5c5c">.com</span></span></a>
     <nav style="display:flex;gap:4px 20px;flex-wrap:wrap;font-size:14px;letter-spacing:-0.14px">
-      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
-        <button onClick="{{ l.onClick }}" style="background:none;border:0;border-bottom:1px solid {{ l.line }};padding:4px 0;cursor:pointer;font-size:14px">{{ l.label }}</button>
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="5">
+        <a href="{{ l.href }}" style="color:#000;text-decoration:none;border-bottom:1px solid {{ l.line }};padding:4px 0;font-size:14px" style-hover="border-bottom-color:#000">{{ l.label }}</a>
       </sc-for>
     </nav>
     <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -44,7 +45,7 @@ button,input,select{font-family:inherit;color:inherit}
           <button onClick="{{ o.onClick }}" style="background:{{ o.bg }};color:{{ o.fg }};border:0;border-radius:9999px;padding:5px 10px;font-size:12px;font-weight:500;cursor:pointer">{{ o.label }}</button>
         </sc-for>
       </div>
-      <button onClick="{{ goSaved }}" style="background:none;border:1px solid #ebebeb;border-radius:9999px;padding:8px 14px;font-size:14px;cursor:pointer" style-hover="background:#f7f7f7">Saved · {{ savedCount }}</button>
+      <a href="#/saved" style="color:#000;text-decoration:none;border:1px solid #ebebeb;border-radius:9999px;padding:8px 14px;font-size:14px" style-hover="background:#f7f7f7">Saved · {{ savedCount }}</a>
       <button style="background:none;border:0;padding:8px 6px;font-size:14px;cursor:pointer">Sign in</button>
       <button style="background:#000;color:#fff;border:0;border-radius:9999px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#333">List a property</button>
     </div>
@@ -59,7 +60,7 @@ button,input,select{font-family:inherit;color:inherit}
       <div style="display:flex;flex-direction:column;gap:16px">
         <span style="font-size:14px;letter-spacing:-0.14px;color:#5c5c5c">Gasabo · Kicukiro · Nyarugenge</span>
         <h1 style="margin:0;font-size:clamp(44px,6.4vw,84px);font-weight:500;line-height:1;letter-spacing:-0.035em;max-width:11ch;text-wrap:balance">Find a verified home in Kigali.</h1>
-        <p style="margin:0;font-size:18px;line-height:1.45;letter-spacing:-0.18px;max-width:44ch;color:#333;text-wrap:pretty">Apartments, houses, land and offices from ID-checked owners and agents. Real photos, prices in RWF, and no broker fees for seekers.</p>
+        <p style="margin:0;font-size:18px;line-height:1.45;letter-spacing:-0.18px;max-width:44ch;color:#333;text-wrap:pretty">Apartments, houses and land from ID-checked owners and agents. Real photos, prices in RWF, and no broker fees for seekers.</p>
       </div>
       <div style="background:#fff;border-radius:2px;padding:8px;display:flex;flex-direction:column;gap:8px;max-width:760px">
         <div style="display:flex;gap:4px;flex-wrap:wrap">
@@ -75,7 +76,7 @@ button,input,select{font-family:inherit;color:inherit}
           <label style="flex:1 1 140px;background:#f7f7f7;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
             <span style="font-size:12px;color:#5c5c5c">Type</span>
             <select value="{{ type }}" onChange="{{ onType }}" style="border:0;background:none;outline:none;padding:0;font-size:16px;letter-spacing:-0.16px;cursor:pointer">
-              <option value="Any">Any type</option><option value="Apartment">Apartment</option><option value="House">House</option><option value="Townhouse">Townhouse</option><option value="Villa">Villa</option><option value="Studio">Studio</option><option value="Plot">Plot</option><option value="Office">Office</option><option value="Shop">Shop</option><option value="Off-plan">Off-plan</option>
+              <option value="Any">Any type</option><option value="Apartment">Apartment</option><option value="House">House</option><option value="Townhouse">Townhouse</option><option value="Villa">Villa</option><option value="Studio">Studio</option><option value="Plot">Plot</option>
             </select>
           </label>
           <label style="flex:1 1 120px;background:#f7f7f7;border-radius:16px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
@@ -90,23 +91,23 @@ button,input,select{font-family:inherit;color:inherit}
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         <span style="font-size:14px;color:#5c5c5c;margin-right:6px">Popular</span>
         <sc-for list="{{ popular }}" as="p" hint-placeholder-count="6">
-          <button onClick="{{ p.onClick }}" style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:6px 12px;font-size:14px;cursor:pointer" style-hover="background:#fff">{{ p.name }}</button>
+          <a href="{{ p.href }}" style="color:#000;text-decoration:none;border:1px solid #cecccc;border-radius:9999px;padding:6px 12px;font-size:14px" style-hover="background:#fff">{{ p.name }}</a>
         </sc-for>
       </div>
     </div>
     <div style="flex:1 1 440px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px">
-      <figure onClick="{{ openTownhouse }}" style="margin:0;display:flex;flex-direction:column;gap:10px;cursor:pointer">
+      <a href="#/listing/KA-24790" style="color:#000;text-decoration:none"><figure style="margin:0;display:flex;flex-direction:column;gap:10px">
         <div style="aspect-ratio:3/4;border-radius:2px;overflow:hidden;background:#fff">
           <img src="assets/kibagabaga-townhouse.jpeg" alt="Three-bedroom townhouse in Kibagabaga" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <figcaption style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;letter-spacing:-0.14px"><span style="font-weight:500">Kibagabaga · 3 bd</span><span style="color:#5c5c5c">{{ cap2 }}</span></figcaption>
-      </figure>
-      <figure onClick="{{ openHouse }}" style="margin:0;display:flex;flex-direction:column;gap:10px;cursor:pointer">
+      </figure></a>
+      <a href="#/listing/KA-24817" style="color:#000;text-decoration:none"><figure style="margin:0;display:flex;flex-direction:column;gap:10px">
         <div style="position:relative;aspect-ratio:3/4;border-radius:2px;overflow:hidden;background:#fff">
           <img src="assets/kicukiro-house.png" alt="Four-bedroom house in Kicukiro Centre" style="width:100%;height:100%;object-fit:cover;display:block">
         </div>
         <figcaption style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;letter-spacing:-0.14px"><span style="font-weight:500">Kicukiro Centre · 4 bd</span><span style="color:#5c5c5c">{{ cap1 }}</span></figcaption>
-      </figure>
+      </figure></a>
     </div>
   </section>
 
@@ -136,7 +137,7 @@ button,input,select{font-family:inherit;color:inherit}
         <h2 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">New this week</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
-        <button onClick="{{ seeRent }}" style="background:none;border:0;padding:8px 6px;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">See all rentals</button>
+        <a href="#/rent" style="padding:8px 6px;font-size:14px">See all rentals</a>
         <button onClick="{{ rentPrev }}" aria-label="Previous" style="width:36px;height:36px;background:none;border:1px solid #cecccc;border-radius:9999px;font-size:14px;cursor:pointer" style-hover="background:#fff">←</button>
         <button onClick="{{ rentNext }}" aria-label="Next" style="width:36px;height:36px;background:none;border:1px solid #cecccc;border-radius:9999px;font-size:14px;cursor:pointer" style-hover="background:#fff">→</button>
       </div>
@@ -155,13 +156,13 @@ button,input,select{font-family:inherit;color:inherit}
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px 4px">
       <sc-for list="{{ hoods }}" as="h" hint-placeholder-count="6">
-        <button onClick="{{ h.onClick }}" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px">
-          <div style="width:100%;aspect-ratio:16/10;border-radius:2px;background:repeating-linear-gradient(135deg,#f7f7f7 0 12px,#efefef 12px 24px);display:flex;align-items:flex-end;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b">{{ h.ph }}</div>
+        <a href="{{ h.href }}" style="color:#000;text-decoration:none;display:flex;flex-direction:column;gap:12px">
+          <div style="width:100%;aspect-ratio:16/10;border-radius:2px;overflow:hidden;background:#fff"><img sc-camel-src="{{ h.img }}" alt="{{ h.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
           <div style="width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
             <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:20px;font-weight:500;letter-spacing:-0.2px">{{ h.name }}</span><span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase">{{ h.district }}</span></span>
             <span style="font-size:14px;color:#5c5c5c">{{ h.avgText }}</span>
           </div>
-        </button>
+        </a>
       </sc-for>
     </div>
   </section>
@@ -170,10 +171,10 @@ button,input,select{font-family:inherit;color:inherit}
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 24px 24px">
       <div style="display:flex;flex-direction:column;gap:6px">
         <span style="font-size:14px;color:#5c5c5c">To buy</span>
-        <h2 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">Homes, plots and off-plan</h2>
+        <h2 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">Homes and plots</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
-        <button onClick="{{ seeBuy }}" style="background:none;border:0;padding:8px 6px;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px">See all for sale</button>
+        <a href="#/buy" style="padding:8px 6px;font-size:14px">See all for sale</a>
         <button onClick="{{ salePrev }}" aria-label="Previous" style="width:36px;height:36px;background:none;border:1px solid #cecccc;border-radius:9999px;font-size:14px;cursor:pointer" style-hover="background:#fff">←</button>
         <button onClick="{{ saleNext }}" aria-label="Next" style="width:36px;height:36px;background:none;border:1px solid #cecccc;border-radius:9999px;font-size:14px;cursor:pointer" style-hover="background:#fff">→</button>
       </div>
@@ -182,43 +183,6 @@ button,input,select{font-family:inherit;color:inherit}
       <sc-for list="{{ saleRail }}" as="item" hint-placeholder-count="5">
         <div style="flex:0 0 280px;min-width:0"><dc-import name="ListingCard" item="{{ item }}" hint-size="100%,470px"></dc-import></div>
       </sc-for>
-    </div>
-  </section>
-
-  <section id="tools" style="margin-top:72px;background:#fff;padding:72px 24px;display:flex;flex-wrap:wrap;gap:48px">
-    <div style="flex:1 1 320px;max-width:460px;display:flex;flex-direction:column;gap:24px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <span style="font-size:14px;color:#5c5c5c">Tools &amp; guides</span>
-        <h2 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">What would a mortgage cost?</h2>
-        <p style="margin:0;font-size:16px;line-height:1.5;color:#333;text-wrap:pretty">A quick estimate in RWF. Rates differ by bank, so confirm with a lender before you commit.</p>
-      </div>
-      <div style="display:flex;flex-direction:column">
-        <sc-for list="{{ guides }}" as="g" hint-placeholder-count="4">
-          <button style="background:none;border:0;border-top:1px solid #ebebeb;padding:14px 0;display:flex;justify-content:space-between;gap:16px;font-size:16px;letter-spacing:-0.16px;text-align:left;cursor:pointer" style-hover="color:#5c5c5c"><span>{{ g }}</span><span>→</span></button>
-        </sc-for>
-      </div>
-    </div>
-    <div style="flex:1.4 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px">
-      <div style="background:#f7f7f7;border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:22px">
-        <sc-for list="{{ sliders }}" as="s" hint-placeholder-count="4">
-          <label style="display:flex;flex-direction:column;gap:8px">
-            <span style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span style="color:#5c5c5c">{{ s.label }}</span><span style="font-weight:500">{{ s.valueText }}</span></span>
-            <input type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.value }}" onChange="{{ s.onChange }}" style="width:100%;accent-color:#000;margin:0">
-          </label>
-        </sc-for>
-      </div>
-      <div style="background:#f7f7f7;border-radius:2px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
-        <div style="display:flex;flex-direction:column;gap:6px">
-          <span style="font-size:14px;color:#5c5c5c">Monthly repayment</span>
-          <span style="font-size:40px;font-weight:500;line-height:1.12;letter-spacing:-0.88px">{{ mPay }}</span>
-        </div>
-        <div style="display:flex;flex-direction:column">
-          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Loan</span><span>{{ mLoan }}</span></div>
-          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Deposit</span><span>{{ mDep }}</span></div>
-          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Total interest</span><span>{{ mInt }}</span></div>
-        </div>
-        <button style="align-self:flex-start;background:#000;color:#fff;border:0;border-radius:9999px;padding:9px 16px;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#333">Compare partner banks</button>
-      </div>
     </div>
   </section>
 
@@ -244,13 +208,60 @@ button,input,select{font-family:inherit;color:inherit}
             </sc-for>
           </div>
           <sc-if value="{{ p.primary }}" hint-placeholder-val="{{ false }}">
-            <button style="background:#000;color:#fff;border:0;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#333">{{ p.cta }}</button>
+            <a href="{{ p.href }}" target="_blank" rel="noopener" style="background:#000;color:#fff;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:500;text-align:center;text-decoration:none" style-hover="background:#333">{{ p.cta }}</a>
           </sc-if>
           <sc-if value="{{ p.secondary }}" hint-placeholder-val="{{ true }}">
-            <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:10px 16px;font-size:14px;cursor:pointer" style-hover="background:#f7f7f7">{{ p.cta }}</button>
+            <a href="{{ p.href }}" target="_blank" rel="noopener" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px 16px;font-size:14px;text-align:center;text-decoration:none" style-hover="background:#f7f7f7">{{ p.cta }}</a>
           </sc-if>
         </div>
       </sc-for>
+    </div>
+  </section>
+</main>
+</sc-if>
+
+<sc-if value="{{ isGuides }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Guides" style="padding:56px 24px 24px;display:flex;flex-direction:column;gap:48px">
+  <div style="display:flex;flex-direction:column;gap:16px;max-width:820px">
+    <span style="font-size:14px;letter-spacing:-0.14px;color:#5c5c5c">Tools &amp; guides</span>
+    <h1 style="margin:0;font-size:clamp(36px,5vw,56px);font-weight:500;line-height:1.05;letter-spacing:-0.03em">Guides</h1>
+    <p style="margin:0;font-size:18px;line-height:1.5;letter-spacing:-0.18px;max-width:52ch;color:#222;text-wrap:pretty">Practical steps for renting, buying and moving in Kigali, and a quick mortgage estimate.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px">
+    <sc-for list="{{ guides }}" as="g" hint-placeholder-count="4">
+      <a href="{{ g.href }}" style="background:#fff;border-radius:2px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:#000;text-decoration:none" style-hover="background:#f7f7f7">
+        <span style="font-size:20px;font-weight:500;letter-spacing:-0.2px;line-height:1.25;text-wrap:balance">{{ g.label }}</span>
+        <span style="font-size:14px;color:#5c5c5c">Read the guide →</span>
+      </a>
+    </sc-for>
+  </div>
+  <section style="background:#fff;border-radius:2px;padding:32px 24px;display:flex;flex-wrap:wrap;gap:32px 48px">
+    <div style="flex:1 1 280px;max-width:420px;display:flex;flex-direction:column;gap:12px">
+      <span style="font-size:14px;color:#5c5c5c">Calculator</span>
+      <h2 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">What would a mortgage cost?</h2>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#333;text-wrap:pretty">A quick estimate in RWF. Rates differ by bank, so confirm with a lender before you commit.</p>
+    </div>
+    <div style="flex:1.4 1 420px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px">
+      <div style="background:#f7f7f7;border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:22px">
+        <sc-for list="{{ sliders }}" as="s" hint-placeholder-count="4">
+          <label style="display:flex;flex-direction:column;gap:8px">
+            <span style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span style="color:#5c5c5c">{{ s.label }}</span><span style="font-weight:500">{{ s.valueText }}</span></span>
+            <input type="range" min="{{ s.min }}" max="{{ s.max }}" step="{{ s.step }}" value="{{ s.value }}" onChange="{{ s.onChange }}" style="width:100%;accent-color:#000;margin:0">
+          </label>
+        </sc-for>
+      </div>
+      <div style="background:#f7f7f7;border-radius:2px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-size:14px;color:#5c5c5c">Monthly repayment</span>
+          <span style="font-size:40px;font-weight:500;line-height:1.12;letter-spacing:-0.88px">{{ mPay }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Loan</span><span>{{ mLoan }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Deposit</span><span>{{ mDep }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #cecccc;font-size:14px"><span style="color:#5c5c5c">Total interest</span><span>{{ mInt }}</span></div>
+        </div>
+        <a href="{{ financeHref }}" target="_blank" rel="noopener" style="align-self:flex-start;background:#000;color:#fff;border-radius:9999px;padding:9px 16px;font-size:14px;font-weight:500;text-decoration:none" style-hover="background:#333">Ask our agent about financing</a>
+      </div>
     </div>
   </section>
 </main>
@@ -286,7 +297,7 @@ button,input,select{font-family:inherit;color:inherit}
       <span style="font-size:14px;color:#5c5c5c">{{ resultsCount }}</span>
       <h1 style="margin:0;font-size:38px;font-weight:500;line-height:1.13;letter-spacing:-0.836px">{{ resultsTitle }}</h1>
     </div>
-    <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:8px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">Save search · alerts by WhatsApp or SMS</button>
+    <a href="{{ saveSearchHref }}" target="_blank" rel="noopener" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:8px 14px;font-size:14px;text-decoration:none" style-hover="background:#fff">Save search · alerts by WhatsApp</a>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:24px 16px;align-items:flex-start">
     <div style="flex:1 1 560px;min-width:0">
@@ -305,13 +316,6 @@ button,input,select{font-family:inherit;color:inherit}
         </div>
       </sc-if>
     </div>
-    <div style="flex:1 1 360px;position:sticky;top:16px;height:calc(100vh - 32px);min-height:420px;max-height:820px;border-radius:2px;overflow:hidden;background:repeating-linear-gradient(135deg,#f7f7f7 0 12px,#efefef 12px 24px)">
-      <span style="position:absolute;left:14px;bottom:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b">map · Kigali, price pins</span>
-      <button style="position:absolute;top:12px;right:12px;background:#fff;border:0;border-radius:9999px;padding:8px 14px;font-size:14px;cursor:pointer">Draw an area</button>
-      <sc-for list="{{ pins }}" as="p" hint-placeholder-count="0">
-        <button onClick="{{ p.onClick }}" title="{{ p.title }}" style="position:absolute;left:{{ p.x }};top:{{ p.y }};transform:translate(-50%,-50%);background:#000;color:#fff;border:0;border-radius:9999px;padding:4px 10px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background:#333">{{ p.label }}</button>
-      </sc-for>
-    </div>
   </div>
 </main>
 </sc-if>
@@ -320,35 +324,26 @@ button,input,select{font-family:inherit;color:inherit}
 <main data-screen-label="Listing" style="padding:24px;display:flex;flex-direction:column;gap:24px">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <nav style="display:flex;gap:8px;flex-wrap:wrap;font-size:14px;color:#5c5c5c">
-      <button onClick="{{ backToSearch }}" style="background:none;border:0;padding:0;cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px">{{ L.catLabel }}</button><span>/</span><span>{{ L.district }}</span><span>/</span><span>{{ L.area }}</span><span>/</span><span style="color:#000">{{ L.id }}</span>
+      <a href="{{ L.catHref }}">{{ L.catLabel }}</a><span>/</span><span>{{ L.district }}</span><span>/</span><a href="{{ L.areaHref }}">{{ L.area }}</a><span>/</span><span style="color:#000">{{ L.id }}</span>
     </nav>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:7px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">Share</button>
-      <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:7px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">Print sheet</button>
+      <button onClick="{{ share }}" style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:7px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">{{ shareLabel }}</button>
+      <button onClick="{{ print }}" style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:7px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">Print sheet</button>
       <button onClick="{{ L.onSave }}" style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:7px 14px;font-size:14px;cursor:pointer" style-hover="background:#fff">{{ L.saveLabel }}</button>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;aspect-ratio:2.4/1;min-height:300px">
-    <div style="grid-column:span 2;grid-row:span 2;position:relative;border-radius:2px;overflow:hidden;background:#fff">
+  <div style="display:grid;grid-template-columns:{{ galCols }};grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;aspect-ratio:2.4/1;min-height:300px">
+    <div onClick="{{ L.openHero }}" style="grid-column:span {{ heroSpan }};grid-row:span 2;position:relative;border-radius:2px;overflow:hidden;background:#fff;cursor:{{ L.heroCursor }}">
       <sc-if value="{{ L.hasImg }}" hint-placeholder-val="{{ false }}">
-        <img sc-camel-src="{{ L.img }}" alt="{{ L.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-      </sc-if>
-      <sc-if value="{{ L.noImg }}" hint-placeholder-val="{{ true }}">
-        <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#f7f7f7 0 12px,#efefef 12px 24px);display:flex;align-items:flex-end;padding:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b">{{ L.ph }}</div>
+        <img sc-camel-src="{{ L.img }}" alt="{{ L.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{ heroFit }}">
       </sc-if>
     </div>
     <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
-      <div style="position:relative;border-radius:2px;overflow:hidden;background:#fff">
-        <sc-if value="{{ g.isVideo }}" hint-placeholder-val="{{ false }}">
-          <video ref="{{ vidRef }}" src="assets/house-tour.mp4" poster="assets/kicukiro-house.png" loop="{{ true }}" muted="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-          <span style="position:absolute;top:10px;left:10px;background:#fff;border-radius:9999px;padding:4px 10px;font-size:12px;font-weight:500">Video tour</span>
-        </sc-if>
-        <sc-if value="{{ g.isPh }}" hint-placeholder-val="{{ true }}">
-          <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#f7f7f7 0 12px,#efefef 12px 24px);display:flex;align-items:flex-end;padding:12px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b">{{ g.label }}</div>
-        </sc-if>
+      <div onClick="{{ g.onClick }}" style="position:relative;border-radius:2px;overflow:hidden;background:#fff;cursor:zoom-in">
+        <img sc-camel-src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
         <sc-if value="{{ g.isLast }}" hint-placeholder-val="{{ false }}">
-          <button style="position:absolute;right:10px;bottom:10px;background:#fff;border:0;border-radius:9999px;padding:7px 14px;font-size:14px;font-weight:500;cursor:pointer">All {{ L.photos }} photos</button>
+          <button onClick="{{ openAll }}" style="position:absolute;right:10px;bottom:10px;background:#fff;border:0;border-radius:9999px;padding:7px 14px;font-size:14px;font-weight:500;cursor:pointer">All {{ L.photos }} photos</button>
         </sc-if>
       </div>
     </sc-for>
@@ -382,7 +377,7 @@ button,input,select{font-family:inherit;color:inherit}
 
       <div style="display:flex;flex-direction:column;gap:12px">
         <h2 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.2px">About this property</h2>
-        <p style="margin:0;font-size:16px;line-height:1.6;letter-spacing:-0.16px;max-width:68ch;color:#222;text-wrap:pretty">{{ L.desc }}</p>
+        <p style="margin:0;font-size:16px;line-height:1.6;letter-spacing:-0.16px;max-width:68ch;color:#222;text-wrap:pretty;white-space:pre-line">{{ L.desc }}</p>
       </div>
 
       <div style="display:flex;flex-direction:column;gap:12px">
@@ -394,6 +389,7 @@ button,input,select{font-family:inherit;color:inherit}
         </div>
       </div>
 
+      <sc-if value="{{ showCmp }}" hint-placeholder-val="{{ true }}">
       <div style="background:#fff;border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:16px">
         <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
           <h2 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.2px">Price check</h2>
@@ -404,21 +400,19 @@ button,input,select{font-family:inherit;color:inherit}
           <div style="display:flex;flex-direction:column;gap:6px"><span style="display:flex;justify-content:space-between;font-size:14px"><span>{{ cmpLabel }}</span><span style="font-weight:500">{{ cmpAvg }}</span></span><div style="height:8px;background:#ebebeb;border-radius:9999px"><div style="height:8px;width:100%;background:#b5b5b5;border-radius:9999px"></div></div></div>
         </div>
       </div>
+      </sc-if>
 
+      <sc-if value="{{ hasNearby }}" hint-placeholder-val="{{ true }}">
       <div style="display:flex;flex-direction:column;gap:12px">
         <h2 style="margin:0;font-size:20px;font-weight:500;letter-spacing:-0.2px">Location</h2>
-        <div style="aspect-ratio:16/7;min-height:220px;border-radius:2px;position:relative;background:repeating-linear-gradient(135deg,#f7f7f7 0 12px,#efefef 12px 24px)">
-          <span style="position:absolute;left:50%;top:50%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:9999px;border:1px solid #000;background:rgba(0,0,0,0.06)"></span>
-          <span style="position:absolute;left:14px;bottom:14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#6b6b6b">map · approximate area — exact pin shared once a viewing is agreed</span>
-        </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px">
           <sc-for list="{{ nearby }}" as="n" hint-placeholder-count="6">
             <span style="display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:12px 0;border-top:1px solid #cecccc"><span>{{ n.k }}</span><span style="color:#5c5c5c">{{ n.v }}</span></span>
           </sc-for>
         </div>
       </div>
+      </sc-if>
 
-      <button style="align-self:flex-start;background:none;border:0;padding:0;font-size:14px;color:#5c5c5c;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Report this listing — fake, already taken, wrong price or scam</button>
     </div>
 
     <aside style="flex:0 1 380px;min-width:280px;position:sticky;top:16px;background:#fff;border-radius:2px;padding:24px;display:flex;flex-direction:column;gap:20px">
@@ -430,17 +424,16 @@ button,input,select{font-family:inherit;color:inherit}
         </div>
       </div>
       <div style="display:flex;flex-direction:column;border-top:1px solid #ebebeb">
-        <span style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #ebebeb"><span style="color:#5c5c5c">Rating</span><span>{{ lister.rating }}</span></span>
-        <span style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #ebebeb"><span style="color:#5c5c5c">Usually replies</span><span>{{ lister.reply }}</span></span>
-        <span style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #ebebeb"><span style="color:#5c5c5c">On the site since</span><span>{{ lister.joined }}</span></span>
+        <span style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-bottom:1px solid #ebebeb"><span style="color:#5c5c5c">Phone</span><a href="{{ lister.telHref }}">{{ lister.phone }}</a></span>
+        <span style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:10px 0;border-bottom:1px solid #ebebeb"><span style="color:#5c5c5c">Email</span><a href="{{ lister.mailHref }}" style="min-width:0;overflow-wrap:anywhere;text-align:right">{{ lister.email }}</a></span>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">
-        <button style="background:#000;color:#fff;border:0;border-radius:9999px;padding:13px 16px;font-size:16px;font-weight:500;cursor:pointer" style-hover="background:#333">WhatsApp {{ lister.short }}</button>
+        <a href="{{ waHref }}" target="_blank" rel="noopener" style="background:#000;color:#fff;border-radius:9999px;padding:13px 16px;font-size:16px;font-weight:500;text-align:center;text-decoration:none" style-hover="background:#333">WhatsApp {{ lister.short }}</a>
         <span style="font-size:12px;color:#5c5c5c;text-align:center">Opens with listing {{ L.id }} in the message</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-        <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:10px;font-size:14px;cursor:pointer" style-hover="background:#f7f7f7">Call</button>
-        <button style="background:none;border:1px solid #cecccc;border-radius:9999px;padding:10px;font-size:14px;cursor:pointer" style-hover="background:#f7f7f7">Message</button>
+        <a href="{{ lister.telHref }}" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px;font-size:14px;text-align:center;text-decoration:none" style-hover="background:#f7f7f7">Call</a>
+        <a href="{{ mailHref }}" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px;font-size:14px;text-align:center;text-decoration:none" style-hover="background:#f7f7f7">Email</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
         <span style="font-size:16px;font-weight:500;letter-spacing:-0.16px">Book a viewing</span>
@@ -466,31 +459,92 @@ button,input,select{font-family:inherit;color:inherit}
 </main>
 </sc-if>
 
+<sc-if value="{{ isInfo }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Info" style="padding:56px 24px 24px;display:flex;flex-direction:column;gap:32px;max-width:820px">
+  <sc-if value="{{ info.hasBack }}" hint-placeholder-val="{{ false }}">
+    <a href="#/guides" style="align-self:flex-start;font-size:14px">← All guides</a>
+  </sc-if>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <span style="font-size:14px;letter-spacing:-0.14px;color:#5c5c5c">{{ info.kicker }}</span>
+    <h1 style="margin:0;font-size:clamp(36px,5vw,56px);font-weight:500;line-height:1.05;letter-spacing:-0.03em;text-wrap:balance">{{ info.title }}</h1>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <sc-for list="{{ info.paras }}" as="p" hint-placeholder-count="2">
+      <p style="margin:0;font-size:18px;line-height:1.5;letter-spacing:-0.18px;max-width:60ch;color:#222;text-wrap:pretty">{{ p }}</p>
+    </sc-for>
+  </div>
+  <sc-if value="{{ info.hasItems }}" hint-placeholder-val="{{ true }}">
+    <ol style="margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;max-width:64ch">
+      <sc-for list="{{ info.items }}" as="it" hint-placeholder-count="5">
+        <li style="font-size:16px;line-height:1.5;padding:12px 0 12px 6px;border-top:1px solid #cecccc">{{ it }}</li>
+      </sc-for>
+    </ol>
+  </sc-if>
+  <sc-if value="{{ info.hasFoot }}" hint-placeholder-val="{{ false }}">
+    <p style="margin:0;font-size:14px;line-height:1.43;color:#5c5c5c;max-width:60ch">{{ info.foot }}</p>
+  </sc-if>
+  <div style="background:#fff;border-radius:2px;padding:24px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:12px;align-items:center">
+      <span style="width:48px;height:48px;border-radius:9999px;background:#ebebeb;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;flex:0 0 auto">{{ agent.initials }}</span>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:14px">
+        <span style="font-size:16px;font-weight:500;letter-spacing:-0.16px">{{ agent.name }}</span>
+        <a href="{{ agent.telHref }}">Tel: {{ agent.phone }}</a>
+        <a href="{{ agent.mailHref }}" style="overflow-wrap:anywhere">{{ agent.email }}</a>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <a href="{{ agent.waHref }}" target="_blank" rel="noopener" style="background:#000;color:#fff;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:500;text-decoration:none" style-hover="background:#333">WhatsApp {{ agent.short }}</a>
+      <a href="{{ agent.telHref }}" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px 16px;font-size:14px;text-decoration:none" style-hover="background:#f7f7f7">Call</a>
+      <a href="{{ agent.mailHref }}" style="background:none;color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px 16px;font-size:14px;text-decoration:none" style-hover="background:#f7f7f7">Email</a>
+    </div>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ isNotFound }}" hint-placeholder-val="{{ false }}">
+<main data-screen-label="Not found" style="padding:72px 24px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+  <h1 style="margin:0;font-size:clamp(36px,5vw,56px);font-weight:500;line-height:1.05;letter-spacing:-0.03em">Page not found</h1>
+  <p style="margin:0;font-size:18px;line-height:1.5;color:#222;max-width:48ch">This page doesn’t exist, or the listing is no longer available.</p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <a href="#/" style="background:#000;color:#fff;border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:500;text-decoration:none" style-hover="background:#333">Go to the home page</a>
+    <a href="#/rent" style="color:#000;border:1px solid #cecccc;border-radius:9999px;padding:10px 16px;font-size:14px;text-decoration:none" style-hover="background:#fff">Homes to rent</a>
+  </div>
+</main>
+</sc-if>
+
+<sc-if value="{{ viewerOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="{{ viewer.title }}" style="position:fixed;inset:0;z-index:50;background:rgba(0,0,0,0.94);display:flex;flex-direction:column;color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px">
+      <span style="font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ viewer.title }} · {{ viewer.count }}</span>
+      <button onClick="{{ viewer.close }}" style="background:#fff;color:#000;border:0;border-radius:9999px;padding:7px 14px;font-size:14px;font-weight:500;cursor:pointer;flex:0 0 auto">Close</button>
+    </div>
+    <div style="position:relative;flex:1;min-height:0;margin:0 0 16px">
+      <img sc-camel-src="{{ viewer.src }}" alt="{{ viewer.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
+      <sc-if value="{{ viewer.many }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ viewer.prev }}" aria-label="Previous photo" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#fff;color:#000;border:0;border-radius:9999px;font-size:16px;cursor:pointer">←</button>
+        <button onClick="{{ viewer.next }}" aria-label="Next photo" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:#fff;color:#000;border:0;border-radius:9999px;font-size:16px;cursor:pointer">→</button>
+      </sc-if>
+    </div>
+  </div>
+</sc-if>
+
 <footer style="border-top:1px solid #cecccc;margin-top:24px;padding:48px 24px 32px;display:flex;flex-direction:column;gap:48px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px">
     <div style="display:flex;flex-direction:column;gap:10px">
-      <span style="font-size:18px;font-weight:600;letter-spacing:-0.4px">kigaliapartment<span style="font-weight:400;color:#5c5c5c">.com</span></span>
+      <span style="font-size:18px;font-weight:600;letter-spacing:-0.4px;display:inline-flex;align-items:center;gap:8px"><img src="assets/logo-mark.svg" alt="" width="30" height="30" style="display:block;flex:0 0 auto"><span>rwandaapartment<span style="font-weight:400;color:#5c5c5c">.com</span></span></span>
       <span style="font-size:14px;line-height:1.43;color:#5c5c5c;max-width:30ch">Verified property in Kigali, in English, Kinyarwanda and French.</span>
     </div>
-    <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-      <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px">Rent</span>
-      <a href="#">Nyarutarama</a><a href="#">Kimihurura</a><a href="#">Kacyiru</a><a href="#">Kicukiro Centre</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-      <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px">Buy</span>
-      <a href="#">Houses and villas</a><a href="#">Land with verified title</a><a href="#">New projects</a><a href="#">Commercial</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-      <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px">Help</span>
-      <a href="#">Buying land in Rwanda</a><a href="#">Listing rules</a><a href="#">Report a listing</a><a href="#">Contact</a>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
-      <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px">Company</span>
-      <a href="#">About</a><a href="#">Terms of use</a><a href="#">Privacy policy</a><a href="#">Cookie policy</a>
-    </div>
+    <sc-for list="{{ footCols }}" as="c" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:14px">
+        <span style="font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;padding-bottom:4px">{{ c.title }}</span>
+        <sc-for list="{{ c.links }}" as="k" hint-placeholder-count="4">
+          <a href="{{ k.href }}">{{ k.label }}</a>
+        </sc-for>
+      </div>
+    </sc-for>
   </div>
   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#5c5c5c;border-top:1px solid #cecccc;padding-top:16px">
-    <span>© 2026 Kigaliapartment.com · An advertising platform, not a party to any transaction.</span>
+    <span>© 2026 Rwandaapartment.com · An advertising platform, not a party to any transaction.</span>
     <span>English · Ikinyarwanda · Français</span>
   </div>
 </footer>
@@ -500,52 +554,150 @@ button,input,select{font-family:inherit;color:inherit}
 <script type="text/x-dc" data-dc-script data-props="{&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;search&quot;,&quot;listing&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;currency&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;RWF&quot;,&quot;USD&quot;],&quot;default&quot;:&quot;RWF&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showAnnouncement&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 const RATE = 1450;
 const PH = 'repeat';
+const AGENT = {name:'Tuyishimire Brave',short:'Brave',kind:'Agent',initials:'TB',phone:'0785269171',tel:'+250785269171',wa:'250785269171',email:'tuyishimirebrave31@gmail.com'};
+const photos = (dir, ext, n) => Array.from({ length: n }, (_, i) => 'assets/' + dir + '/' + String(i + 1).padStart(2, '0') + '.' + ext);
 const LISTINGS = [
-  {id:'KA-24817',cat:'Rent',type:'House',title:'4-bedroom house with roof terrace',area:'Kicukiro Centre',district:'Kicukiro',street:'KK 15 Rd',price:1000000,per:'month',beds:4,baths:4,size:320,furn:'Unfurnished',park:3,avail:'1 Nov 2026',img:'assets/kicukiro-house.png',badge:'Verified photos',video:true,am:['Parking','Backup power','Gated','Water tank'],x:52,y:72,photos:24,
-   lister:{name:'Jean-Paul M.',short:'the owner',kind:'Owner · ID verified',rating:'4.8 · 23 reviews',reply:'within 1 hour',joined:'Mar 2026',initials:'JM'},
+  {id:'KA-24906',cat:'Rent',type:'Apartment',title:'Fully furnished 2-bedroom apartment with gym',area:'Gisozi',district:'Gasabo',cur:'USD',usd:800,price:800*RATE,per:'month',beds:2,baths:2,furn:'Furnished',park:'Yes',imgs:photos('gisozi-apartment','jpeg',8),am:['Furnished','Parking'],real:true,
+   note:'Long-term $800 / month · Short-term $900 / month',
+   desc:'Enjoy comfortable living in a fully furnished apartment in a nice location in Gisozi. The apartment has 2 bedrooms, 2 bathrooms, a spacious living room, a dining area, a fully equipped kitchen, a gym and parking.\n\nIdeal for individuals, couples, families or professionals looking for a comfortable and convenient place to stay in Kigali.',
+   features:['Fully furnished','2 bedrooms, 2 bathrooms','Spacious living room','Dining area','Fully equipped kitchen','Gym','Parking','Short or long stays']},
+  {id:'KA-24905',cat:'Rent',type:'House',title:'Unfurnished 5-bedroom house in Kibagabaga',area:'Kibagabaga',district:'Gasabo',address:'Kibagabaga, Kimironko sector, Gasabo district',cur:'RWF',usd:1500,price:2200000,per:'month',beds:5,baths:4,furn:'Unfurnished',park:'—',imgs:photos('kibagabaga-house','jpg',6),am:[],real:true,
+   note:'Listed at RWF 2,200,000 ($1,500) / month',
+   desc:'A spacious and comfortable house for rent in Kibagabaga, with 5 bedrooms, 4 bathrooms, a spacious sitting and dining area and a kitchen with cabinets.\n\nEasy to reach, in a good and peaceful neighbourhood.',
+   features:['5 bedrooms','4 bathrooms','Spacious sitting and dining area','Kitchen with cabinets','Easy accessibility','Good, peaceful neighbourhood']},
+  {id:'KA-24904',cat:'Rent',type:'House',title:'Furnished 5-bedroom house with a garden',area:'Gacuriro',district:'Gasabo',cur:'USD',usd:2500,price:2500*RATE,per:'month',beds:5,baths:5,furn:'Furnished',park:'Yes',imgs:photos('gacuriro-house','jpeg',8),am:['Furnished','Parking'],real:true,
+   note:'Listed at $2,500 / month',
+   desc:'A beautiful house in Gacuriro, one of Kigali’s most desirable residential neighbourhoods. It has 5 spacious bedrooms, 5 bathrooms, a comfortable living room, a well-designed kitchen, a beautiful garden and parking space.\n\nIn a very good neighbourhood, this home is ideal for families, professionals or anyone looking for comfort, privacy and quality living.',
+   features:['Fully furnished','5 bedrooms','5 bathrooms','Comfortable living room','Well-designed kitchen','Beautiful garden','Parking space']},
+  {id:'KA-24903',cat:'Buy',type:'House',title:'New 3-bedroom house on a 600 m² plot',area:'Niboye',district:'Kicukiro',cur:'RWF',price:350000000,beds:3,baths:3,plot:600,furn:'Unfurnished',park:'—',imgs:photos('niboye-house','jpg',7),am:[],real:true,
+   note:'Total price · RWF 350 million',
+   desc:'A beautiful new house for sale in Niboye, Kicukiro. It has 3 bedrooms, 3 bathrooms, a spacious sitting and dining area and an inside kitchen with fitted cabinets, on a 600 m² plot.\n\nEasy to reach, in a good neighbourhood.',
+   features:['3 bedrooms','3 bathrooms','Spacious sitting and dining area','Inside kitchen with fitted cabinets','600 m² plot','Easy accessibility','Good neighbourhood']},
+  {id:'KA-24902',cat:'Rent',type:'Apartment',title:'Furnished apartments 1.2 km from Kigali International Airport',area:'Kanombe',district:'Kicukiro',cur:'RWF',price:700000,per:'month',beds:2,baths:2,furn:'Furnished',park:'Shared · 5 cars',imgs:photos('kanombe-apartments','jpg',13),am:['Furnished','Parking'],real:true,
+   note:'Long term RWF 700,000 / month · Short stay RWF 50,000 / day · 1-bedroom also available: RWF 500,000 / month or RWF 40,000 / day',
+   nearby:[{k:'Kigali International Airport',v:'1.2 km'}],
+   desc:'Fully furnished apartments in a safe, secure location in Kanombe, just 1.2 km from Kigali International Airport. Ideal for business travellers, airline crews, expats and families, whether you need a few nights or a long-term home.\n\n2-bedroom apartment: 2 bedrooms and 2 bathrooms, modern kitchen, fully furnished and ready to move in, modern amenities, shared parking for 5 cars. Long term RWF 700,000 per month; short stay RWF 50,000 per day.\n\n1-bedroom apartment: 1 bedroom and 1 bathroom, modern kitchen, fully furnished and ready to move in. Long term RWF 500,000 per month; short stay RWF 40,000 per day.\n\nNo stress about early flights or late arrivals — move in with just your suitcase, for a short or a long stay.',
+   features:['Fully furnished, ready to move in','2 bedrooms, 2 bathrooms','Modern kitchen','Modern amenities','Shared parking for 5 cars','Safe, secure location','1.2 km from the airport','Short and long stays']},
+  {id:'KA-24901',cat:'Land',type:'Plot',title:'Residential plots for sale in Kanombe',area:'Kanombe',district:'Kicukiro',address:'Nyarugunga, Kanombe, Kicukiro district',cur:'RWF',price:65000000,size:351,meta:'6 plots · 310–351 m² each',imgs:photos('land-plot','webp',9),am:[],real:true,
+   note:'Per plot · Negotiable',
+   facts:[['Plots available','6'],['Plot sizes','310–351 m²'],['Price per plot','RWF 65,000,000'],['Zoning','Residential'],['Title','Land title (UPI)'],['Utilities','Water, electricity']],
+   nearby:[{k:'Nyarugunga sector office',v:'Nearby'},{k:'Kanombe hospital',v:'Nearby'},{k:'Kajagari market',v:'Nearby'},{k:'Kanombe military',v:'Nearby'}],
+   desc:'Residential plots for sale in Nyarugunga, Kanombe, Kicukiro. Six plots are available at RWF 65,000,000 each (negotiable), each with its own land title:\n\nUPI 1/03/10/01/5275 — 333 m²\nUPI 1/03/10/01/5276 — 312 m²\nUPI 1/03/10/01/5277 — 310 m²\nUPI 1/03/10/01/5278 — 351 m²\nUPI 1/03/10/01/5279 — 337 m²\nUPI 1/03/10/01/5280 — 347 m²\n\nElectricity, water and road access are available.',
+   features:['Land title (UPI)','Water on site','Electricity on site','Road access','Residential zoning','Near market','Near hospital']},
+  {id:'KA-24817',cat:'Rent',type:'House',title:'4-bedroom house with roof terrace',area:'Kicukiro Centre',district:'Kicukiro',street:'KK 15 Rd',price:1000000,per:'month',beds:4,baths:4,size:320,furn:'Unfurnished',park:3,avail:'1 Nov 2026',img:'assets/kicukiro-house.png',badge:'Verified photos',video:true,am:['Parking','Backup power','Gated','Water tank'],
    desc:'Newly built two-storey house on a quiet paved street, five minutes from the main road. Open-plan living and kitchen on the ground floor with full-height sliding doors onto the front court. Four en-suite bedrooms upstairs, two with glass balconies, and a roof terrace looking across the valley. Parking for three cars inside the gate.',
    features:['Parking for 3 cars','Roof terrace','Glass balconies','Water tank','Backup power','Security guard','Fibre internet','Servants’ quarters']},
-  {id:'KA-24790',cat:'Rent',type:'Townhouse',title:'3-bedroom townhouse in a gated compound',area:'Kibagabaga',district:'Gasabo',street:'KG 9 Ave',price:850000,per:'month',beds:3,baths:3,size:210,furn:'Semi-furnished',park:2,avail:'Now',img:'assets/kibagabaga-townhouse.jpeg',badge:'Verified lister',am:['Parking','Gated','Water tank'],x:64,y:30},
-  {id:'KA-24755',cat:'Rent',type:'Apartment',title:'Furnished 2-bed apartment with city view',area:'Kimihurura',district:'Gasabo',price:1250000,per:'month',beds:2,baths:2,size:115,furn:'Furnished',park:1,ph:'apartment · living room, city view',badge:'Verified lister',am:['Parking','Backup power','Furnished','Lift'],x:50,y:46},
-  {id:'KA-24741',cat:'Rent',type:'Studio',title:'Studio a short walk from the Convention Centre',area:'Kacyiru',district:'Gasabo',price:450000,per:'month',beds:0,baths:1,size:42,furn:'Furnished',park:0,ph:'studio · bed and kitchenette',am:['Furnished','Backup power'],x:56,y:40},
-  {id:'KA-24733',cat:'Rent',type:'Apartment',title:'3-bed family apartment with lift and gym',area:'Gacuriro',district:'Gasabo',price:900000,per:'month',beds:3,baths:2,size:140,furn:'Unfurnished',park:1,ph:'apartment block · exterior',am:['Parking','Lift','Backup power','Gated'],x:60,y:18},
-  {id:'KA-24728',cat:'Rent',type:'House',title:'5-bedroom house with a large garden',area:'Nyarutarama',district:'Gasabo',price:2600000,per:'month',beds:5,baths:5,size:450,furn:'Semi-furnished',park:4,ph:'house · garden and veranda',badge:'Verified photos',am:['Parking','Gated','Water tank','Backup power'],x:70,y:36},
-  {id:'KA-24721',cat:'Rent',type:'Apartment',title:'1-bed apartment near Kiyovu, furnished',area:'Kiyovu',district:'Nyarugenge',price:700000,per:'month',beds:1,baths:1,size:65,furn:'Furnished',park:1,ph:'apartment · bedroom',am:['Furnished','Parking'],x:38,y:52},
-  {id:'KA-24715',cat:'Buy',type:'Villa',title:'5-bedroom villa with pool and staff house',area:'Nyarutarama',district:'Gasabo',price:520000000,beds:5,baths:6,size:520,furn:'Unfurnished',park:4,ph:'villa · pool terrace',badge:'Verified title',am:['Parking','Gated','Backup power','Water tank'],x:72,y:32},
-  {id:'KA-24702',cat:'Buy',type:'Apartment',title:'2-bed apartment, title ready for transfer',area:'Kiyovu',district:'Nyarugenge',price:165000000,beds:2,baths:2,size:110,furn:'Unfurnished',park:1,ph:'apartment · balcony',badge:'Verified title',am:['Parking','Lift'],x:40,y:50},
-  {id:'KA-24698',cat:'Buy',type:'House',title:'4-bed house on the slopes of Rebero',area:'Rebero',district:'Kicukiro',price:230000000,beds:4,baths:3,size:300,furn:'Unfurnished',park:2,ph:'house · street view',am:['Parking','Gated','Water tank'],x:44,y:78},
-  {id:'KA-24690',cat:'Land',type:'Plot',title:'Residential plot, 600 m², freehold',area:'Rebero',district:'Kicukiro',price:45000000,size:600,ph:'plot · road access',badge:'Verified title',am:[],x:42,y:82,zoning:'Residential (R1)',road:'Murram, 80 m to tarmac'},
-  {id:'KA-24684',cat:'Land',type:'Plot',title:'Corner plot, 450 m², on a tarmac road',area:'Kinyinya',district:'Gasabo',price:32000000,size:450,ph:'plot · corner, tarmac road',badge:'Verified title',am:[],x:58,y:12,zoning:'Residential (R1)',road:'Tarmac'},
-  {id:'KA-24677',cat:'Land',type:'Plot',title:'Commercial plot, 1,200 m², near the airport road',area:'Masaka',district:'Kicukiro',price:78000000,size:1200,ph:'plot · flat, fenced',am:[],x:82,y:74,zoning:'Commercial (C2)',road:'Tarmac'},
-  {id:'KA-24660',cat:'Commercial',type:'Office',title:'Open-plan office floor, 180 m²',area:'Kiyovu',district:'Nyarugenge',price:2700000,per:'month',size:180,park:6,ph:'office · open-plan floor',badge:'Verified lister',am:['Parking','Backup power','Lift'],x:36,y:48},
-  {id:'KA-24652',cat:'Commercial',type:'Shop',title:'Ground-floor shop on KN 4 Ave',area:'City Centre',district:'Nyarugenge',price:1100000,per:'month',size:60,park:0,ph:'shop · street frontage',am:['Backup power'],x:32,y:44},
-  {id:'KA-24640',cat:'New projects',type:'Off-plan',title:'Off-plan 2-bed, completion Q3 2027',area:'Gacuriro',district:'Gasabo',price:98000000,beds:2,baths:2,size:96,ph:'project render · facade',badge:'Payment plan',am:['Parking','Lift','Gated'],x:62,y:20},
-  {id:'KA-24633',cat:'New projects',type:'Off-plan',title:'Off-plan 3-bed townhouse in a gated estate',area:'Kinyinya',district:'Gasabo',price:145000000,beds:3,baths:3,size:180,ph:'project render · townhouse row',badge:'Payment plan',am:['Parking','Gated'],x:56,y:14},
+  {id:'KA-24790',cat:'Rent',type:'Townhouse',title:'3-bedroom townhouse in a gated compound',area:'Kibagabaga',district:'Gasabo',street:'KG 9 Ave',price:850000,per:'month',beds:3,baths:3,size:210,furn:'Semi-furnished',park:2,avail:'Now',img:'assets/kibagabaga-townhouse.jpeg',badge:'Verified lister',am:['Parking','Gated','Water tank']},
 ];
-const CATS = ['Rent','Buy','Land','Commercial','New projects'];
+const CATS = ['Rent','Buy','Land'];
+const CAT_PATH = {Rent:'rent',Buy:'buy',Land:'land'};
 const NAV = {
-  EN:['Rent','Buy','Land','Commercial','New projects','Guides'],
-  FR:['Louer','Acheter','Terrains','Commerces','Projets neufs','Guides'],
-  RW:['Gukodesha','Kugura','Ubutaka','Ubucuruzi','Imishinga mishya','Inama'],
+  EN:['Rent','Buy','Land','Guides','About'],
+  FR:['Louer','Acheter','Terrains','Guides','À propos'],
+  RW:['Gukodesha','Kugura','Ubutaka','Inama','Abo turi bo'],
 };
+const NAV_HREF = ['#/rent', '#/buy', '#/land', '#/guides', '#/about'];
+const SITE = 'Rwandaapartment.com';
 const TITLES = {Rent:'Homes to rent','Buy':'Homes for sale',Land:'Land for sale',Commercial:'Commercial space','New projects':'New projects and off-plan'};
-const HOODS = [
-  {name:'Nyarutarama',district:'Gasabo',avg:2100000},{name:'Kimihurura',district:'Gasabo',avg:1400000},{name:'Kiyovu',district:'Nyarugenge',avg:1600000},
-  {name:'Kacyiru',district:'Gasabo',avg:950000},{name:'Gacuriro',district:'Gasabo',avg:850000},{name:'Kicukiro Centre',district:'Kicukiro',avg:700000},
-];
-const SLOTS = ['Thu 8 Oct · 10:00','Thu 8 Oct · 15:30','Sat 10 Oct · 09:30','Sat 10 Oct · 11:00'];
-const DEFAULT_LISTER = {name:'Umutoni Properties',short:'the agent',kind:'Agency · Licensed broker',rating:'4.7 · 41 reviews',reply:'within 2 hours',joined:'Feb 2026',initials:'UP'};
+const AREAS = [...new Set(LISTINGS.map(l => l.area))].map(name => LISTINGS.find(l => l.area === name));
+const SLOT_TIMES = [[1, '10:00'], [1, '15:30'], [2, '09:30'], [2, '11:00']];
+const slots = () => SLOT_TIMES.map(([d, t]) => { const day = new Date(); day.setDate(day.getDate() + d); return day.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '') + ' · ' + t; });
+const GUIDES = [['guide-land', 'Buying land in Rwanda, step by step'], ['guide-transfer', 'Title transfer, notary and fees'], ['guide-tenant', 'Your rights as a tenant in Kigali'], ['guide-relocate', 'Relocating to Kigali: a renter’s checklist']];
+const GENERAL = 'This is general guidance, not legal advice. Confirm each step with a notary or lawyer before you sign or pay.';
+const INFO = {
+  about: { kicker: 'Company', title: 'About Rwandaapartment.com', paras: ['Rwandaapartment.com lists apartments, houses and land to rent and to buy in Kigali.', 'Our agent, Tuyishimire Brave, handles enquiries and viewings for every property on the site. Call, WhatsApp or email using the details below.'] },
+  contact: { kicker: 'Help', title: 'Contact', paras: ['Tuyishimire Brave handles enquiries and viewings for every property on this site. Mention the listing ID (it starts with KA-) so Brave knows which property you mean.'] },
+  rules: { kicker: 'Help', title: 'Listing rules', paras: ['Every property on Rwandaapartment.com has to follow these rules.'], items: ['The property is real and available, at the price shown.', 'Photos show the property itself — no stock images or photos of other buildings.', 'One listing per property, updated or removed as soon as it is let or sold.', 'No requests for a deposit or “viewing fee” before a viewing.', 'To list a property or report one that breaks these rules, contact our agent.'] },
+  terms: { kicker: 'Company', title: 'Terms of use', paras: ['Rwandaapartment.com is an advertising platform. We are not a party to any rental or sale agreement made between you and an owner.', 'Listing details — price, size, features and availability — come from owners and can change. Confirm them with the agent and at a viewing before you commit.', 'Never pay a deposit or fee before you have seen the property and met the lister.', 'Photos and descriptions on this site may not be copied for other listings without permission.'] },
+  privacy: { kicker: 'Company', title: 'Privacy policy', paras: ['This site has no accounts and does not collect personal details through forms.', 'When you contact the agent by WhatsApp, phone or email, your message goes straight to them through that service, under that service’s own privacy terms.', 'The site does not store anything on your device, and properties you save are forgotten when you close or reload the page.','The site is hosted on GitHub Pages and loads fonts from Fontshare and Google Fonts; those services may record your IP address when they serve files.'] },
+  cookies: { kicker: 'Company', title: 'Cookie policy', paras: ['This site does not set cookies of its own and does not use advertising or analytics trackers.', 'It does not use local storage or any other way of keeping data in your browser.','Fonts are served by Fontshare and Google Fonts, which have their own policies.'] },
+  'guide-land': { kicker: 'Guide', title: GUIDES[0][1], paras: ['The basic steps when buying a plot in Kigali:'], items: ['Ask the seller for the plot’s UPI (Unique Parcel Identifier) and a copy of the land title.', 'Check that the title is in the seller’s name and that the plot is free of mortgages or disputes.', 'Check the zoning in the Kigali master plan so you know what you are allowed to build.', 'Visit the plot and confirm the boundaries match the survey plan.', 'Sign the sale agreement before a notary and register the transfer in your name.', 'Pay by a traceable method such as a bank transfer — not cash.'], foot: GENERAL },
+  'guide-transfer': { kicker: 'Guide', title: GUIDES[1][1], paras: ['A property sale is completed when the land title moves from the seller to the buyer.'], items: ['Both parties sign the sale contract before a notary, who checks identities and the title.', 'The transfer is submitted to the land authority, which issues the title in the buyer’s name.', 'Fees and taxes apply. Ask the notary for the current amounts before you sign — they change from time to time.', 'Keep copies of the contract, receipts and the new title.'], foot: GENERAL },
+  'guide-tenant': { kicker: 'Guide', title: GUIDES[2][1], paras: ['Before you rent, agree these points with the owner in writing:'], items: ['A written lease stating the rent, the deposit, the length of the lease and the notice period.', 'Who pays for water, electricity, security and repairs.', 'How and when the deposit will be returned.', 'The condition of the property when you move in — take photos together with the owner.', 'Keep a receipt for every payment.'], foot: GENERAL },
+  'guide-relocate': { kicker: 'Guide', title: GUIDES[3][1], paras: ['A short checklist for finding a home in Kigali:'], items: ['Choose the neighbourhood first: think about your commute, schools and access to main roads.', 'Ask whether the rent includes water, electricity, security and internet.', 'Check for backup power and a water tank.', 'See the property in person, or ask the agent for a video call.', 'Never pay a deposit before a viewing.', 'Contact our agent to arrange viewings.'] },
+};
+const INFO_PATH = { about: 'about', contact: 'contact', rules: 'listing-rules', terms: 'terms', privacy: 'privacy', cookies: 'cookies', 'guide-land': 'guides/buying-land', 'guide-transfer': 'guides/title-transfer', 'guide-tenant': 'guides/tenant-rights', 'guide-relocate': 'guides/relocating' };
 
 class Component extends DCLogic {
-  state = { page:null, id:'KA-24817', purpose:'Rent', lang:'EN', cur:null, saved:{'KA-24790':true}, beds:'Any', type:'Any', amen:{}, sort:'Newest', q:'', savedOnly:false, price:150000000, dep:20, rate:16, term:20, slot:null, booked:false };
+  state = { page:null, id:LISTINGS[0].id, purpose:'Rent', lang:'EN', cur:null, saved:{'KA-24790':true}, beds:'Any', type:'Any', amen:{}, sort:'Newest', q:'', savedOnly:false, price:150000000, dep:20, rate:16, term:20, slot:null, booked:false, info:'about', viewer:null, shareMsg:null };
   railRent = React.createRef();
   railSale = React.createRef();
-  vidRef = el => { if (el) { el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } };
+  onKey = e => {
+    if (this.state.viewer == null) return;
+    if (e.key === 'Escape') this.setState({ viewer: null });
+    else if (e.key === 'ArrowRight') this.stepViewer(1);
+    else if (e.key === 'ArrowLeft') this.stepViewer(-1);
+  };
+
+  // Each page has its own address in the URL hash, e.g. #/rent?q=Gisozi, #/listing/KA-24906, #/guides/buying-land.
+  route = () => {
+    const hash = window.location.hash;
+    const legacy = /^#(KA-\d+)$/.exec(hash);
+    if (legacy) { history.replaceState(null, '', '#/listing/' + legacy[1]); return this.route(); }
+    const [path, qs] = hash.replace(/^#\/?/, '').split('?');
+    const p = new URLSearchParams(qs || '');
+    const reset = { viewer: null, shareMsg: null, slot: null, booked: false };
+    const purpose = CATS.find(c => CAT_PATH[c] === path);
+    const listing = /^listing\/(KA-\d+)$/.exec(path);
+    const info = Object.keys(INFO_PATH).find(k => INFO_PATH[k] === path);
+    if (path === '') this.setState({ ...reset, page: 'home' });
+    else if (purpose) this.setState({ ...reset, page: 'search', savedOnly: false, purpose, q: p.get('q') || '', beds: p.get('beds') || 'Any', type: p.get('type') || 'Any' });
+    else if (path === 'saved') this.setState({ ...reset, page: 'search', savedOnly: true });
+    else if (path === 'guides') this.setState({ ...reset, page: 'guides' });
+    else if (listing && LISTINGS.some(l => l.id === listing[1])) this.setState({ ...reset, page: 'listing', id: listing[1] });
+    else if (info) this.setState({ ...reset, page: 'info', info });
+    else this.setState({ ...reset, page: 'notfound' });
+    window.scrollTo(0, 0);
+  };
+  href(page, o = {}) {
+    if (page === 'listing') return '#/listing/' + o.id;
+    if (page === 'info') return '#/' + INFO_PATH[o.info];
+    if (page === 'search') {
+      const p = new URLSearchParams();
+      if (o.q && o.q.trim()) p.set('q', o.q.trim());
+      if (o.beds && o.beds !== 'Any') p.set('beds', o.beds);
+      if (o.type && o.type !== 'Any') p.set('type', o.type);
+      return '#/' + CAT_PATH[o.purpose] + (p.toString() ? '?' + p.toString() : '');
+    }
+    return '#/';
+  }
+  pageTitle() {
+    const s = this.state;
+    if (s.page === 'search') return s.savedOnly ? 'Saved properties' : TITLES[s.purpose] + (s.q.trim() ? ' in ' + s.q.trim() : ' in Kigali');
+    if (s.page === 'listing') return this.listing().title + ' · ' + s.id;
+    if (s.page === 'guides') return 'Guides';
+    if (s.page === 'info') return s.info === 'about' ? 'About' : INFO[s.info].title;
+    if (s.page === 'notfound') return 'Page not found';
+    return 'Find a verified home in Kigali';
+  }
 
   componentDidMount() {
-    try { const s = JSON.parse(localStorage.getItem('ka_nav') || 'null'); if (s && s.page) this.setState({ page: s.page, id: s.id || 'KA-24817', purpose: s.purpose || 'Rent' }); } catch (e) {}
+    this.route();
+    window.addEventListener('hashchange', this.route);
+    window.addEventListener('keydown', this.onKey);
   }
-  componentDidUpdate(prev) { if (prev.startPage !== this.props.startPage) this.setState({ page: null }); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.route); window.removeEventListener('keydown', this.onKey); }
+  componentDidUpdate(prev) {
+    if (prev.startPage !== this.props.startPage) this.setState({ page: null });
+    document.title = this.pageTitle() + ' · ' + SITE;
+    // Keep the search page's address in step with its filters, without adding history entries.
+    if (this.state.page === 'search' && !this.state.savedOnly) {
+      const h = this.href('search', this.state);
+      if (h !== window.location.hash) history.replaceState(null, '', h);
+    }
+  }
+
+  listing() { return LISTINGS.find(l => l.id === this.state.id); }
+  pics(l) { return l.imgs || (l.img ? [l.img] : []); }
+  stepViewer(dir) { const n = this.pics(this.listing()).length; if (n) this.setState(s => ({ viewer: (s.viewer + dir + n) % n })); }
+  wa(text) { return 'https://wa.me/' + AGENT.wa + '?text=' + encodeURIComponent(text); }
+  mail(subject, body) { return 'mailto:' + AGENT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
+  link(id) { return window.location.href.split('#')[0] + this.href('listing', { id }); }
+  priceText(l) {
+    if (l.price == null) return 'Price on request';
+    if (this.cur() === 'USD' && l.usd) return '$' + l.usd.toLocaleString('en-US');
+    return (l.cur && l.cur !== this.cur() ? '≈ ' : '') + this.fmt(l.price);
+  }
 
   cur() { return this.state.cur || this.props.currency || 'RWF'; }
   fmt(n) { return this.cur() === 'USD' ? '$' + Math.round(n / RATE).toLocaleString('en-US') : 'RWF ' + Math.round(n).toLocaleString('en-US'); }
@@ -556,9 +708,8 @@ class Component extends DCLogic {
     return p + Math.round(v);
   }
   go(page, extra = {}) {
-    this.setState({ page, ...extra });
-    try { localStorage.setItem('ka_nav', JSON.stringify({ page, id: extra.id || this.state.id, purpose: extra.purpose || this.state.purpose })); } catch (e) {}
-    window.scrollTo(0, 0);
+    const h = this.href(page, { ...this.state, ...extra });
+    if (h === window.location.hash) this.route(); else window.location.hash = h;
   }
   toggleSave(id) { this.setState(s => ({ saved: { ...s.saved, [id]: !s.saved[id] } })); }
   scroll(ref, dir) { const el = ref.current; if (el) el.scrollBy({ left: dir * Math.max(300, el.clientWidth * 0.8), behavior: 'smooth' }); }
@@ -566,11 +717,12 @@ class Component extends DCLogic {
   card(l) {
     const saved = !!this.state.saved[l.id];
     const purposeLabel = {Rent:'For rent',Buy:'For sale',Land:'Land for sale',Commercial: l.per ? 'To let' : 'For sale','New projects':'Off-plan'}[l.cat];
-    const meta = l.beds != null ? `${l.beds === 0 ? 'Studio' : l.beds + ' bd'} · ${l.baths} ba · ${l.size} m²` : `${l.size.toLocaleString('en-US')} m² · ${l.type}`;
+    const area = l.size ? l.size.toLocaleString('en-US') + ' m²' : l.plot ? l.plot.toLocaleString('en-US') + ' m² plot' : '';
+    const meta = l.meta || (l.beds != null ? [l.beds === 0 ? 'Studio' : l.beds + ' bd', l.baths + ' ba', area].filter(Boolean).join(' · ') : [area, l.type].filter(Boolean).join(' · '));
     return { ...l, saved, unsaved: !saved, purposeLabel, meta,
-      priceText: this.fmt(l.price), perText: l.per ? '/ ' + l.per : '',
-      hasImg: !!l.img, noImg: !l.img, hasBadge: !!l.badge,
-      onOpen: () => this.go('listing', { id: l.id, slot: null, booked: false }),
+      priceText: this.priceText(l), perText: l.per && l.price != null ? '/ ' + l.per : '',
+      img: this.pics(l)[0], hasImg: this.pics(l).length > 0, hasBadge: !!l.badge,
+      href: this.href('listing', { id: l.id }),
       onSave: e => { if (e && e.stopPropagation) e.stopPropagation(); this.toggleSave(l.id); } };
   }
 
@@ -584,7 +736,7 @@ class Component extends DCLogic {
       if (q) r = r.filter(l => (l.title + ' ' + l.area + ' ' + l.district + ' ' + l.id + ' ' + l.type).toLowerCase().includes(q));
       Object.keys(s.amen).filter(k => s.amen[k]).forEach(k => { r = r.filter(l => (l.am || []).includes(k)); });
     }
-    const sorters = { Newest: (a, b) => b.id.localeCompare(a.id), Low: (a, b) => a.price - b.price, High: (a, b) => b.price - a.price, Size: (a, b) => b.size - a.size };
+    const sorters = { Newest: (a, b) => b.id.localeCompare(a.id), Low: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity), High: (a, b) => (b.price ?? -1) - (a.price ?? -1), Size: (a, b) => (b.size || b.plot || 0) - (a.size || a.plot || 0) };
     return r.slice().sort(sorters[s.sort]);
   }
 
@@ -595,57 +747,62 @@ class Component extends DCLogic {
     const chip = (on) => ({ bg: on ? '#000' : 'transparent', fg: on ? '#fff' : '#000', bd: on ? '#000' : '#cecccc' });
     const labels = NAV[s.lang];
 
-    const navLinks = labels.map((label, i) => ({ label,
-      line: page === 'search' && !s.savedOnly && CATS[i] === s.purpose ? '#000' : 'transparent',
-      onClick: () => i < 5 ? this.go('search', { purpose: CATS[i], savedOnly: false, beds: 'Any', type: 'Any' })
-        : (this.go('home'), setTimeout(() => { const el = document.getElementById('tools'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' }); }, 60)) }));
+    const navActive = [
+      page === 'search' && !s.savedOnly && s.purpose === 'Rent', page === 'search' && !s.savedOnly && s.purpose === 'Buy', page === 'search' && !s.savedOnly && s.purpose === 'Land',
+      page === 'guides' || (page === 'info' && s.info.startsWith('guide-')), page === 'info' && s.info === 'about'];
+    const navLinks = labels.map((label, i) => ({ label, href: NAV_HREF[i], line: navActive[i] ? '#000' : 'transparent' }));
+    // On the home page the tabs pick what the Search button looks for; on the search page they switch to that page.
     const tabs = CATS.map((c, i) => ({ label: labels[i], ...chip(!s.savedOnly && s.purpose === c),
-      onClick: () => { this.setState({ purpose: c, savedOnly: false, beds: 'Any', type: 'Any' }); try { localStorage.setItem('ka_nav', JSON.stringify({ page, id: s.id, purpose: c })); } catch (e) {} } }));
+      onClick: () => page === 'search' ? this.go('search', { purpose: c, beds: 'Any', type: 'Any' }) : this.setState({ purpose: c, beds: 'Any', type: 'Any' }) }));
 
     const results = this.results();
     const rentRail = LISTINGS.filter(l => l.cat === 'Rent').map(l => this.card(l));
     const saleRail = LISTINGS.filter(l => l.cat !== 'Rent' && l.cat !== 'Commercial').map(l => this.card(l));
 
-    const raw = LISTINGS.find(l => l.id === s.id) || LISTINGS[0];
+    const raw = this.listing();
     const L = this.card(raw);
     const isLand = raw.cat === 'Land';
-    const facts = isLand
+    const facts = raw.facts || (isLand
       ? [['Plot size', raw.size.toLocaleString('en-US') + ' m²'], ['Title', 'Freehold'], ['Zoning', raw.zoning], ['Road access', raw.road], ['UPI', 'Shown after verification'], ['Available', 'Now']]
-      : [['Type', raw.type], ['Bedrooms', raw.beds == null ? '—' : raw.beds === 0 ? 'Studio' : raw.beds], ['Bathrooms', raw.baths ?? '—'], ['Size', raw.size + ' m²'], ['Furnished', raw.furn || '—'], ['Parking', raw.park ? raw.park + ' cars' : 'None'], ['Available', raw.avail || 'Now']];
-    const avg = Math.round(raw.price * 1.12 / 10000) * 10000;
-    const gal = [raw.video ? { isPh: true, label: 'video tour · needs a clean file without the phone overlay' } : { isPh: true, label: 'living room' }, { isPh: true, label: 'kitchen' }, { isPh: true, label: isLand ? 'survey plan' : 'main bedroom' }, { isPh: true, label: isLand ? 'view from plot' : 'floor plan', isLast: true }];
+      : [['Type', raw.type], ['Bedrooms', raw.beds == null ? '—' : raw.beds === 0 ? 'Studio' : raw.beds], ['Bathrooms', raw.baths ?? '—'], raw.plot && !raw.size ? ['Plot', raw.plot.toLocaleString('en-US') + ' m²'] : ['Size', raw.size ? raw.size + ' m²' : '—'], ['Furnished', raw.furn || '—'], ['Parking', typeof raw.park === 'string' ? raw.park : raw.park ? raw.park + ' cars' : 'None'], ['Available', raw.avail || 'Now']]);
+    const avg = Math.round((raw.price || 0) * 1.12 / 10000) * 10000;
+    const pics = this.pics(raw);
+    const openAt = i => () => this.setState({ viewer: i });
+    const gal = pics.slice(1, 5).map((src, i, a) => ({ src, onClick: openAt(i + 1), isLast: i === a.length - 1 }));
+    const pageLink = this.link(raw.id);
+    const askText = `Hello Brave, I'm interested in ${raw.title} (${raw.id}) on Rwandaapartment.com: ${pageLink}`;
+    const searchDesc = (s.savedOnly ? 'Saved properties' : TITLES[s.purpose] + (s.q.trim() ? ' in ' + s.q.trim() : ' in Kigali')) + (s.beds !== 'Any' ? ', ' + s.beds + ' bedrooms' : '') + (s.type !== 'Any' ? ', ' + s.type : '') + Object.keys(s.amen).filter(k => s.amen[k]).map(k => ', ' + k).join('');
+    const footLink = (label, href) => ({ label, href });
+    const toSearch = (purpose, q = '') => this.href('search', { purpose, q });
+    const toInfo = info => this.href('info', { info });
+    const info = INFO[s.info] || INFO.about;
 
     const r = s.rate / 1200, n = s.term * 12, loan = s.price * (1 - s.dep / 100);
     const m = loan * r / (1 - Math.pow(1 + r, -n));
 
     return {
       showAnn: this.props.showAnnouncement ?? true,
-      isHome: page === 'home', isSearch: page === 'search', isListing: page === 'listing',
+      isHome: page === 'home', isSearch: page === 'search', isListing: page === 'listing', isInfo: page === 'info', isGuides: page === 'guides', isNotFound: page === 'notfound',
       navLinks, tabs,
       langs: ['EN', 'RW', 'FR'].map(k => ({ label: k, ...chip(s.lang === k), onClick: () => this.setState({ lang: k }) })),
       curs: ['RWF', 'USD'].map(k => ({ label: k, ...chip(cur === k), onClick: () => this.setState({ cur: k }) })),
       savedCount: Object.values(s.saved).filter(Boolean).length,
-      goHome: () => this.go('home'),
-      goSaved: () => this.go('search', { savedOnly: true }),
-      goSearch: () => this.go('search', { savedOnly: false }),
-      seeRent: () => this.go('search', { purpose: 'Rent', savedOnly: false }),
-      seeBuy: () => this.go('search', { purpose: 'Buy', savedOnly: false }),
-      openTownhouse: () => this.go('listing', { id: 'KA-24790', slot: null, booked: false }),
-      openHouse: () => this.go('listing', { id: 'KA-24817', slot: null, booked: false }),
+      goSearch: () => this.go('search'),
       cap1: this.short(1000000) + ' / month', cap2: this.short(850000) + ' / month',
-      vidRef: this.vidRef, railRent: this.railRent, railSale: this.railSale,
+      railRent: this.railRent, railSale: this.railSale,
       rentPrev: () => this.scroll(this.railRent, -1), rentNext: () => this.scroll(this.railRent, 1),
       salePrev: () => this.scroll(this.railSale, -1), saleNext: () => this.scroll(this.railSale, 1),
       q: s.q, type: s.type, beds: s.beds, sort: s.sort,
       onQ: e => this.setState({ q: e.target.value }),
-      onEnter: e => { if (e.key === 'Enter') this.go('search', { savedOnly: false }); },
+      onEnter: e => { if (e.key === 'Enter') this.go('search'); },
       onType: e => this.setState({ type: e.target.value }),
       onBedsSel: e => this.setState({ beds: e.target.value }),
       onSort: e => this.setState({ sort: e.target.value }),
-      popular: ['Kimihurura', 'Nyarutarama', 'Kacyiru', 'Kiyovu', 'Gacuriro', 'Kibagabaga'].map(name => ({ name, onClick: () => this.go('search', { q: name, savedOnly: false }) })),
+      popular: AREAS.map(l => ({ name: l.area, href: toSearch(l.cat, l.area) })),
       rentRail, saleRail,
-      hoods: HOODS.map(h => ({ ...h, ph: h.name.toLowerCase() + ' · street photo', avgText: 'Avg. 3-bed ' + this.short(h.avg) + ' / mo', onClick: () => this.go('search', { purpose: 'Rent', q: h.name, savedOnly: false }) })),
-      guides: ['Buying land in Rwanda, step by step', 'Title transfer, notary and fees', 'Your rights as a tenant in Kigali', 'Relocating to Kigali: a renter’s checklist'],
+      hoods: AREAS.map(l => ({ name: l.area, district: l.district, img: this.pics(l)[0], avgText: TITLES[l.cat], href: toSearch(l.cat, l.area) })),
+      guides: GUIDES.map(([k, label]) => ({ label, href: toInfo(k) })),
+      financeHref: this.wa(`Hello Brave, I'd like help with financing for a property of about ${this.fmt(s.price)}, with a ${s.dep}% deposit over ${s.term} years.`),
       sliders: [
         { label: 'Property price', valueText: this.fmt(s.price), min: 20000000, max: 600000000, step: 5000000, value: s.price, onChange: e => this.setState({ price: +e.target.value }) },
         { label: 'Deposit', valueText: s.dep + '%', min: 10, max: 50, step: 5, value: s.dep, onChange: e => this.setState({ dep: +e.target.value }) },
@@ -658,7 +815,7 @@ class Component extends DCLogic {
         { who: 'Agents', name: 'Agent Starter', priceText: this.fmt(25000), per: '/ month', feats: ['15 active listings', 'Lead inbox', 'Agent profile page'], cta: 'Start 14-day trial' },
         { who: 'Agents & agencies', name: 'Agent Pro', priceText: this.fmt(60000), per: '/ month', feats: ['60 active listings', '3 team seats', '5 featured slots', 'Stats and bulk upload'], cta: 'Start 14-day trial', primary: true },
         { who: 'Agencies', name: 'Agency Premium', priceText: this.fmt(150000), per: '/ month', feats: ['Unlimited listings', '10 team seats', '15 featured slots', 'Logo on the homepage'], cta: 'Talk to sales' },
-      ].map(p => ({ ...p, primary: !!p.primary, secondary: !p.primary })),
+      ].map(p => ({ ...p, primary: !!p.primary, secondary: !p.primary, href: this.wa(`Hello Brave, I'd like to list a property on Rwandaapartment.com (${p.name} plan).`) })),
 
       results: results.map(l => this.card(l)), hasResults: results.length > 0, noResults: results.length === 0,
       resultsTitle: s.savedOnly ? 'Saved properties' : TITLES[s.purpose] + (s.q.trim() ? ' in ' + s.q.trim() : ' in Kigali'),
@@ -667,26 +824,54 @@ class Component extends DCLogic {
       bedOpts: ['Any', '1', '2', '3', '4+'].map(b => ({ label: b, ...chip(s.beds === b), onClick: () => this.setState({ beds: b }) })),
       amenOpts: ['Furnished', 'Parking', 'Backup power', 'Water tank', 'Gated', 'Lift'].map(a => ({ label: a, ...chip(!!s.amen[a]), onClick: () => this.setState(st => ({ amen: { ...st.amen, [a]: !st.amen[a] } })) })),
       clearFilters: () => this.setState({ beds: 'Any', type: 'Any', q: '', amen: {} }),
-      pins: results.map(l => ({ x: l.x + '%', y: l.y + '%', label: this.short(l.price), title: l.title + ' · ' + l.area, onClick: () => this.go('listing', { id: l.id, slot: null, booked: false }) })),
-
-      L: { ...L, catLabel: TITLES[raw.cat], address: (raw.street ? raw.street + ', ' : '') + raw.area + ', ' + raw.district + ' district', photos: raw.photos || 18,
+      saveSearchHref: this.wa(`Hello Brave, please send me new listings that match: ${searchDesc}.`),
+      L: { ...L, catLabel: TITLES[raw.cat], catHref: toSearch(raw.cat), areaHref: toSearch(raw.cat, raw.area), address: raw.address || (raw.street ? raw.street + ', ' : '') + raw.area + ', ' + raw.district + ' district', photos: pics.length,
         badges: [raw.badge, 'Verified lister'].filter((b, i, a) => b && a.indexOf(b) === i),
         saveLabel: L.saved ? 'Saved' : 'Save',
-        priceNote: raw.per ? (cur === 'USD' ? 'About ' : '≈ ') + (cur === 'USD' ? this.fmt(raw.price) : '$' + Math.round(raw.price / RATE).toLocaleString('en-US')) + ' · Deposit 2 months · Negotiable' : 'Total price · Negotiable · Transfer through a notary and NLA only',
+        openHero: pics.length ? openAt(0) : undefined, heroCursor: pics.length ? 'zoom-in' : 'default',
+        priceNote: raw.note || (raw.per ? (cur === 'USD' ? 'About ' : '≈ ') + (cur === 'USD' ? this.fmt(raw.price) : '$' + Math.round(raw.price / RATE).toLocaleString('en-US')) + ' · Deposit 2 months · Negotiable' : 'Total price · Negotiable · Transfer through a notary and NLA only'),
         desc: raw.desc || `${raw.title} in ${raw.area}, ${raw.district}. ${isLand ? 'Boundaries marked, title checked by our team against national land records. Zoning from the Kigali master plan — confirm with the city before you build.' : 'Bright rooms, secure compound and reliable water and power. Close to shops, schools and a main road, with public transport a short walk away.'}`,
         features: raw.features || (isLand ? ['Freehold title', 'Boundaries marked', 'Water connection nearby', 'Power line on the road', 'Gentle slope', 'Building permit not yet issued'] : (raw.am || []).concat(['Security guard', 'Fibre internet', 'Paved access road'])) },
       facts: facts.map(([k, v]) => ({ k, v: String(v) })),
-      gallery: gal.map(g => ({ isVideo: !!g.isVideo, isPh: !!g.isPh, isLast: !!g.isLast, label: g.label })),
+      gallery: gal.map(g => ({ isLast: g.isLast, src: g.src, alt: raw.title, onClick: g.onClick })),
+      galCols: gal.length ? 'repeat(4,minmax(0,1fr))' : '1fr', heroSpan: gal.length ? 2 : 1, heroFit: gal.length ? 'cover' : 'contain',
+      openAll: e => { e.stopPropagation(); this.setState({ viewer: 0 }); },
+      viewerOpen: s.viewer != null && pics.length > 0,
+      viewer: { src: pics[s.viewer || 0], alt: raw.title + ' — photo ' + ((s.viewer || 0) + 1), count: ((s.viewer || 0) + 1) + ' / ' + pics.length, title: raw.title, many: pics.length > 1,
+        close: () => this.setState({ viewer: null }), prev: () => this.stepViewer(-1), next: () => this.stepViewer(1) },
+      showCmp: !raw.real,
       cmpNote: `11% below the ${raw.area} average`,
-      cmpLabel: `Average, ${raw.area}`, cmpAvg: this.fmt(avg), cmpW: Math.round(raw.price / avg * 100) + '%',
-      nearby: [{ k: 'Supermarket', v: '400 m' }, { k: 'Primary school', v: '900 m' }, { k: 'Health centre', v: '1.2 km' }, { k: 'Bus stop', v: '300 m' }, { k: 'Main road', v: '600 m' }, { k: 'City centre', v: '20 min drive' }],
-      lister: raw.lister || DEFAULT_LISTER,
-      slots: SLOTS.map(t => ({ label: t, ...chip(s.slot === t), onClick: () => this.setState({ slot: t, booked: false }) })),
+      cmpLabel: `Average, ${raw.area}`, cmpAvg: this.fmt(avg), cmpW: avg ? Math.round(raw.price / avg * 100) + '%' : '0%',
+      hasNearby: !!raw.nearby || !raw.real,
+      nearby: raw.nearby || (raw.real ? [] :[{ k: 'Supermarket', v: '400 m' }, { k: 'Primary school', v: '900 m' }, { k: 'Health centre', v: '1.2 km' }, { k: 'Bus stop', v: '300 m' }, { k: 'Main road', v: '600 m' }, { k: 'City centre', v: '20 min drive' }]),
+      lister: { ...AGENT, telHref: 'tel:' + AGENT.tel, mailHref: 'mailto:' + AGENT.email },
+      waHref: this.wa(askText),
+      mailHref: this.mail(`Enquiry about ${raw.id}: ${raw.title}`, `Hello Brave,\n\nI'm interested in ${raw.title} (${raw.id}).\n${pageLink}\n\n`),
+      shareLabel: s.shareMsg || 'Share',
+      share: () => {
+        const done = msg => this.setState({ shareMsg: msg });
+        if (navigator.share) navigator.share({ title: raw.title, text: raw.title + ' · ' + L.priceText, url: pageLink }).catch(e => { if (e.name !== 'AbortError') { console.error(e); done('Couldn’t share'); } });
+        else navigator.clipboard.writeText(pageLink).then(() => done('Link copied'), e => { console.error(e); done('Couldn’t copy link'); });
+      },
+      print: () => window.print(),
+      slots: slots().map(t => ({ label: t, ...chip(s.slot === t), onClick: () => this.setState({ slot: t, booked: false }) })),
       bookBg: s.slot ? '#000' : '#ebebeb', bookFg: s.slot ? '#fff' : '#5c5c5c',
-      bookText: s.booked ? 'Requested · we’ll confirm by SMS' : s.slot ? 'Request ' + s.slot : 'Pick a time',
-      book: () => { if (s.slot) this.setState({ booked: true }); },
-      backToSearch: () => this.go('search', { purpose: raw.cat, savedOnly: false }),
+      bookText: s.booked ? 'WhatsApp opened · send the message to confirm' : s.slot ? 'Request ' + s.slot : 'Pick a time',
+      book: () => {
+        if (!s.slot) return;
+        window.open(this.wa(`Hello Brave, I'd like to view ${raw.title} (${raw.id}) on ${s.slot}. Is that time available? ${pageLink}`), '_blank', 'noopener');
+        this.setState({ booked: true });
+      },
       similar: LISTINGS.filter(l => l.cat === raw.cat && l.id !== raw.id).slice(0, 4).map(l => this.card(l)),
+
+      agent: { ...AGENT, telHref: 'tel:' + AGENT.tel, mailHref: 'mailto:' + AGENT.email, waHref: this.wa('Hello Brave, I found you on Rwandaapartment.com.') },
+      info: { kicker: info.kicker, title: info.title, paras: info.paras, items: info.items || [], hasItems: !!info.items, foot: info.foot || '', hasFoot: !!info.foot, hasBack: s.info.startsWith('guide-') },
+      footCols: [
+        { title: 'Rent', links: AREAS.filter(l => l.cat === 'Rent').map(l => footLink(l.area, toSearch('Rent', l.area))) },
+        { title: 'Buy', links: [footLink('Houses and villas', toSearch('Buy')), footLink('Land with verified title', toSearch('Land'))] },
+        { title: 'Help', links: [footLink('Buying land in Rwanda', toInfo('guide-land')), footLink('Listing rules', toInfo('rules')), { label: 'Report a listing', href: this.mail('Report a listing', 'Listing ID (starts with KA-):\n\nWhat’s wrong with it:\n') }, footLink('Contact', toInfo('contact'))] },
+        { title: 'Company', links: [footLink('About', toInfo('about')), footLink('Terms of use', toInfo('terms')), footLink('Privacy policy', toInfo('privacy')), footLink('Cookie policy', toInfo('cookies'))] },
+      ],
     };
   }
 }

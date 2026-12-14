@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Rwandaapartment.com">
+  <defs><clipPath id="tile"><rect width="40" height="40" rx="9"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="40" height="40" fill="#00A1DE"/>
+    <circle cx="30.5" cy="10" r="4.2" fill="#FAD201"/>
+    <path d="M9.5 31 V19.2 L19.5 11 L29.5 19.2 V31 Z" fill="#fff"/>
+    <rect x="17" y="22.5" width="5" height="8" rx="1" fill="#00A1DE"/>
+    <path d="M0 30.5 C6 26.5 11 26.5 16 29 C22 32 29 31.5 34 28 C36.5 26.4 38.5 26.2 40 26.6 V40 H0 Z" fill="#20603D"/>
+  </g>
+</svg>
